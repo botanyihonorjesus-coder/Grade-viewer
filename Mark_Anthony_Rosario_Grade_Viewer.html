@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mark Anthony Rosario — Grade Viewer</title>
+  <style>
+    :root{
+      --blue:#083B6B;
+      --light:#f6f7fb;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --accent:#0b63d6;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--light),#fff);color:#111}
+    .container{max-width:920px;margin:28px auto;padding:20px}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:84px;height:84px;border-radius:10px;background:linear-gradient(180deg,#e9f1fb,#fff);display:flex;align-items:center;justify-content:center;border:2px solid rgba(8,59,107,0.08)}
+    .logo img{max-width:72px;max-height:72px}
+    .title{flex:1}
+    .title h1{margin:0;color:var(--blue);letter-spacing:0.6px;font-size:22px}
+    .title p{margin:6px 0 0;color:var(--muted);font-weight:600}
+
+    .card{background:var(--card);border-radius:12px;padding:18px;margin-top:18px;box-shadow:0 8px 22px rgba(11,99,214,0.06)}
+    .meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .meta .pill{background:#f3f7ff;border:1px solid rgba(11,99,214,0.06);padding:8px 12px;border-radius:999px;font-weight:600;color:var(--blue)}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+    .grade-card{background:linear-gradient(180deg,#fff,#fbfcff);border-radius:10px;padding:14px}
+    .grade-card h3{margin:0;font-size:16px;color:var(--blue)}
+    .grade-card .sub{color:var(--muted);font-size:14px;margin-top:6px}
+
+    table{width:100%;border-collapse:collapse;margin-top:14px}
+    thead th{background:var(--blue);color:#fff;padding:12px;text-align:left;font-weight:700}
+    tbody td{padding:12px;border:1px solid #e6e9ef;vertical-align:middle}
+    tbody tr:nth-child(even){background:#fbfcff}
+    .units{text-align:center}
+    .final{text-align:center;font-weight:700}
+    .passed{color:#0b6b33;font-weight:700}
+
+    .controls{display:flex;gap:12px;justify-content:flex-end;margin-top:14px}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+    .btn.secondary{background:#fff;color:var(--blue);border:1px solid rgba(8,59,107,0.12)}
+    .small{font-size:13px;padding:8px 10px}
+
+    footer{margin-top:16px;color:var(--muted);font-size:13px}
+
+    @media (max-width:720px){
+      .grid{grid-template-columns:1fr}
+      header{gap:10px}
+      .logo{width:64px;height:64px}
+      .title h1{font-size:18px}
+    }
+
+    @media print{
+      body{background:white}
+      .controls, footer{display:none}
+      .container{box-shadow:none;margin:0;padding:0}
+      thead th{color:#fff!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="logo.png" alt="University Logo" id="schoolLogo" onerror="this.style.display='none'" />
+      </div>
+      <div class="title">
+        <h1>THE UNIVERSITY OF MANILA</h1>
+        <p>Grade Viewer — <strong>Mark Anthony Rosario</strong></p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:700;color:var(--muted)">Student ID: <span style="color:var(--blue)">2025-103472</span></div>
+        <div style="margin-top:6px;color:var(--muted)">Course: <strong>Bachelor of Science in Civil Engineering</strong></div>
+      </div>
+    </header>
+
+    <div class="card" id="gradeRoot">
+      <div class="meta">
+        <div class="pill">School Year: 2025-2026</div>
+        <div class="pill">Term: Summer</div>
+        <div style="flex:1"></div>
+        <div style="color:var(--muted);font-weight:600">Average Units: <strong id="avgUnits">27.0</strong></div>
+      </div>
+
+      <div class="grid">
+        <div class="grade-card">
+          <h3>Grades Overview</h3>
+          <div class="sub">A quick overview of subjects and final grades.</div>
+
+          <table aria-label="grade table">
+            <thead>
+              <tr>
+                <th style="width:18%">Subject Code</th>
+                <th style="width:45%">Description</th>
+                <th style="width:10%" class="units">Units</th>
+                <th style="width:12%" class="final">Final</th>
+                <th style="width:15%">Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="gradeBody"></tbody>
+          </table>
+        </div>
+
+        <div class="grade-card">
+          <h3>Student Details</h3>
+          <div class="sub">Personal & course information</div>
+
+          <div style="margin-top:12px"><strong>Name</strong><div>Mark Anthony Rosario</div></div>
+          <div style="margin-top:12px"><strong>Program</strong><div>Bachelor of Science in Civil Engineering</div></div>
+          <div style="margin-top:12px"><strong>Student ID</strong><div>2025-103472</div></div>
+          <div style="margin-top:18px"><strong>Notes</strong><div style="color:var(--muted);margin-top:6px">This page is viewable and can be printed to PDF using the button below.</div></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn small" onclick="printPDF()">Download as PDF</button>
+        <button class="btn secondary small" onclick="toggleTheme()">Toggle Light</button>
+      </div>
+
+      <footer>Generated Grade Viewer • The University of Manila</footer>
+    </div>
+  </div>
+
+  <script>
+    const grades = [
+      {code:'Econ 3CE3',desc:'Engineering Economics',units:3.0,final:91,remarks:'PASSED'},
+      {code:'Mech 3CE3',desc:'Statics of Rigid Bodies',units:3.0,final:88,remarks:'PASSED'},
+      {code:'EM 3CE2',desc:'Engineering Management',units:2.0,final:85,remarks:'PASSED'},
+      {code:'EDA 4CE3',desc:'Engineering Data Analysis',units:3.0,final:93,remarks:'PASSED'},
+      {code:'Geol 4CE2',desc:'Geology for Civil Engineers',units:2.0,final:90,remarks:'PASSED'},
+      {code:'HRE 5CE3',desc:'Highway and Railroad Engineering',units:3.0,final:87,remarks:'PASSED'},
+      {code:'EU1 5CE3',desc:'Fundamentals of Surveying',units:4.0,final:94,remarks:'PASSED'},
+      {code:'Surv 3CE3',desc:'Quantity Surveying',units:2.0,final:85,remarks:'PASSED'},
+      {code:'QS 8CE2',desc:'CE Law. Ethics and Contracts',units:2.0,final:89,remarks:'PASSED'}
+    ];
+
+    function renderGrades(){
+      const tbody=document.getElementById('gradeBody');
+      tbody.innerHTML='';
+      let totalUnits=0;
+      grades.forEach(g=>{
+        totalUnits+=g.units;
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${g.code}</td><td>${g.desc}</td><td class="units">${g.units.toFixed(1)}</td><td class="final">${g.final}</td><td class="passed">${g.remarks}</td>`;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('avgUnits').textContent=totalUnits.toFixed(1);
+    }
+
+    function printPDF(){window.print();}
+    function toggleTheme(){const r=document.documentElement;r.classList.toggle('light');}
+    renderGrades();
+  </script>
+</body>
+</html>
